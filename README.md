@@ -1,5 +1,6 @@
 # slop-guard
 
+[![CI](https://github.com/mlgill/slop-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/mlgill/slop-guard/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![CLI and MCP](https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Hook-0A66C2)](#mcp-tools-and-audience-profiles)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex-6E56CF)](#add-to-your-agent)
