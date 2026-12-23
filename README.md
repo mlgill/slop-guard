@@ -21,6 +21,10 @@ This fork builds on [Eric W. Tramel’s slop-guard](https://github.com/eric-tram
 
 Use Python 3.11+ and [uv](https://docs.astral.sh/uv/). Install from Git. This fork has no PyPI release.
 
+**Already using Slop Guard?** Both tools install the same four legacy commands.
+Follow the [side-by-side migration](docs/get-started.md#move-from-slop-guard)
+to keep your working MCP launchers. For a fresh installation, run
+
 ```bash
 uv tool install --from git+https://github.com/mlgill/slop-sleuth@main slop-sleuth
 slop-sleuth README.md

@@ -36,6 +36,13 @@ def test_reader_targets_prose_after_code_without_disclosing_the_draft() -> None:
     assert last["penalty"] == sum(
         abs(item["penalty"]) for item in report["findings"] if item["start"] is not None
     )
+    longer = text + (
+        " We tested a second draft after lunch and compared each sentence with the "
+        "version we had sent to the team the day before. Then we changed the date."
+    )
+    audience = annotate(longer, preset="professional-email")
+    assert audience["review_requirements"]
+    assert "privateCanary" not in json.dumps(audience)
 
 
 def test_heading_after_blank_line_keeps_its_paragraph_penalty() -> None:
@@ -46,5 +53,5 @@ def test_heading_after_blank_line_keeps_its_paragraph_penalty() -> None:
     )
     report = annotate(text, preset="all")
     heading = next(f for f in report["findings"] if f["rule"] == "narrative_heading")
-    assert text[heading["start"]:heading["end"]] == "## The Art of Caching"
+    assert text[heading["start"] : heading["end"]] == "## The Art of Caching"
     assert report["paragraphs"][1]["penalty"] >= abs(heading["penalty"])

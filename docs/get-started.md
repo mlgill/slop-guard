@@ -16,7 +16,8 @@ That command selects the `mlgill/slop-sleuth` fork, runs the linter, and exits w
 
 ## Install the CLI
 
-If you want a persistent command, install the package as a `uv` tool:
+For a fresh install, use a `uv` tool. If you have Slop Guard, skip to
+[Move from Slop Guard](#move-from-slop-guard).
 
 ```bash
 uv tool install --from git+https://github.com/mlgill/slop-sleuth@main slop-sleuth
@@ -30,6 +31,28 @@ uv tool install --from 'git+https://github.com/mlgill/slop-sleuth@<full-commit-s
 ```
 
 For a desktop MCP client, `uv tool dir --bin` reports the directory containing the installed executable. Configure its absolute `slop-guard` path as the command. See [Agents](agents.md) for launch arguments and connection checks.
+
+## Move from Slop Guard
+
+The distribution changed names. An old `uv tool upgrade slop-guard` cannot
+perform the migration. A normal install alongside it would collide with four
+commands. On macOS or Linux, stage the new tool separately.
+
+```sh
+root="$HOME/.local/share/slop-sleuth"
+UV_TOOL_DIR="$root/tools" UV_TOOL_BIN_DIR="$root/bin" \
+  uv tool install --from git+https://github.com/mlgill/slop-sleuth@main slop-sleuth
+"$root/bin/slop-sleuth" --version
+"$root/bin/slop-guard" --version
+export PATH="$root/bin:$PATH"
+```
+
+This changes command selection in the current shell. Old absolute paths still
+work. Update your MCP command to the new absolute `bin/slop-guard` path
+after checking the tool. Keep the server ID and arguments. To roll back,
+restore the old command and open a fresh shell. On Windows, use separate
+`UV_TOOL_DIR` and `UV_TOOL_BIN_DIR` environment variables and select the
+new executable directory in your shell.
 
 ## Gate prose in CI
 
