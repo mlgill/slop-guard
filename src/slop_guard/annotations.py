@@ -124,6 +124,11 @@ def _finding(item: Violation, text: str, excluded: list[Span]) -> _Finding:
         span = candidates[0]
     assert span is not None
     start, end = span
+    if item.rule == "narrative_heading":
+        # The legacy regex includes preceding blank lines and the CR of CRLF.
+        heading = text[start:end]
+        start += len(heading) - len(heading.lstrip())
+        end -= len(heading) - len(heading.rstrip())
     index = bisect_left(excluded, (end, 0))
     if (
         not 0 <= start < end <= len(text)
@@ -132,7 +137,7 @@ def _finding(item: Violation, text: str, excluded: list[Span]) -> _Finding:
         or _splits_sequence(text, end)
     ):
         return finding
-    finding["start"], finding["end"] = span
+    finding["start"], finding["end"] = start, end
     finding["span_source"] = "explicit" if explicit else "resolved"
     return finding
 

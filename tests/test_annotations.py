@@ -36,3 +36,15 @@ def test_reader_targets_prose_after_code_without_disclosing_the_draft() -> None:
     assert last["penalty"] == sum(
         abs(item["penalty"]) for item in report["findings"] if item["start"] is not None
     )
+
+
+def test_heading_after_blank_line_keeps_its_paragraph_penalty() -> None:
+    """Readers see the heading in the correct paragraph even on CRLF files."""
+    text = (
+        "A note.\r\n\r\n## The Art of Caching\r\n"
+        "We saved the first result and read it again when the next request arrived."
+    )
+    report = annotate(text, preset="all")
+    heading = next(f for f in report["findings"] if f["rule"] == "narrative_heading")
+    assert text[heading["start"]:heading["end"]] == "## The Art of Caching"
+    assert report["paragraphs"][1]["penalty"] >= abs(heading["penalty"])
