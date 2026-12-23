@@ -995,7 +995,7 @@ wheels = [
 ]
 
 [[package]]
-name = "slop-guard"
+name = "slop-sleuth"
 source = { editable = "." }
 dependencies = [
     { name = "mcp" },

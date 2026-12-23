@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 195" role="img" aria-labelledby="title">
+<title id="title">Slop Sleuth. A little detective checks a paragraph under a magnifying glass.</title>
+<rect width="810" height="195" fill="#fcf3dd" rx="25"/>
+<g stroke="#183e42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 172Q92 96 150 172Z" fill="#e59a5b"/>
+<path d="M54 122L74 166L101 145L129 166L143 120" fill="#ffd88f"/>
+<path d="M51 83Q30 32 71 60Q102 44 133 60Q163 28 147 89C172 164 22 164 51 83Z" fill="#fffdf6"/>
+<circle cx="75" cy="100" r="4"/><path d="M87 114q8 10 16 0" fill="none"/>
+<path d="M44 68Q65 13 119 36Q137 39 151 68L169 78L41 82Q23 80 44 68Z" fill="#ed995c"/>
+<path d="M44 68L151 68M99 33Q73 47 79 67M98 33L96 24" fill="none"/>
+<path d="M148 127L177 161" stroke-width="15"/>
+<circle cx="130" cy="105" r="32" fill="#b9e6d8"/>
+<ellipse cx="125" cy="102" rx="7" ry="10" fill="#183e42"/>
+<path d="M137 83l10 9" stroke="white"/>
+<path d="M633 67h125M633 88h103M633 109h120M633 130h58" stroke-width="8" opacity=".45"/>
+<path d="M636 98q6 8 12 0t12 0t12 0t12 0t12 0" stroke="#d66038" fill="none" stroke-width="3"/>
+</g>
+<text x="218" y="108" font-family="Georgia,serif" font-weight="bold" font-size="65" fill="#183e42">Slop Sleuth</text>
+<text x="222" y="142" font-family="system-ui,sans-serif" font-size="19" fill="#356463">A second look at your prose</text>
+</svg>

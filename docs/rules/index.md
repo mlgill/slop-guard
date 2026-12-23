@@ -1,12 +1,12 @@
 ---
 icon: lucide/list-checks
 title: Rule library
-description: Catalog of the rules that slop-guard runs on every check.
+description: Catalog of the rules that Slop Sleuth runs on every check.
 ---
 
 # Rule library
 
-`slop-guard` ships a pipeline of small, independently scored rules. Each rule targets one formulaic pattern, flags the exact matching spans, and contributes a penalty toward the final score.
+Slop Sleuth ships a pipeline of small, independently scored rules. Each rule targets one formulaic pattern, flags the exact matching spans, and contributes a penalty toward the final score.
 
 The library lists **39 rules** across four scopes — **24** in the default `ai_slop` pipeline and **14** in the opt-in `writing_quality` preset, and **1** additional rule for audience profiles. Open a card to read the full rule page, including example violations, default thresholds, and a link to the source file.
 

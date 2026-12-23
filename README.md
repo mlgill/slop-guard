@@ -1,33 +1,53 @@
-# slop-guard
+# Slop Sleuth
 
-[![CI](https://github.com/mlgill/slop-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/mlgill/slop-guard/actions/workflows/ci.yml)
+![A tiny detective inspecting a paragraph](docs/assets/sleuth.svg)
+
+[![CI](https://github.com/mlgill/slop-sleuth/actions/workflows/ci.yml/badge.svg)](https://github.com/mlgill/slop-sleuth/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![CLI and MCP](https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Hook-0A66C2)](#mcp-tools-and-audience-profiles)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex-6E56CF)](#add-to-your-agent)
 [![Upstream Docs](https://img.shields.io/badge/upstream%20docs-GitHub%20Pages-0f706f?logo=githubpages&logoColor=white)](https://eric-tramel.github.io/slop-guard/docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](./LICENSE)
 
-A deterministic, rule-based prose linter and stdio MCP server that scores text 0–100 for formulaic AI writing patterns without an LLM judge or network API calls.
+Slop Sleuth checks English prose locally. It points to phrases worth a second look, explains the rule behind each finding and scores the whole document. A high score means the rules found fewer problems. It tells you nothing about who wrote the text.
 
-- Runs 24 configurable rules backed by 200+ lexical and structural heuristics, returning a numeric score, band label, character-offset violations, and targeted rewrite advice.
-- Extends the upstream linter with audience writing profiles (`casual`, `professional-email`, `leadership-update`), Markdown/HTML code stripping for prose-only counts, structured semantic `review_requirements` from 50 prose words onward, per-call MCP profile switching, and a report-only Stop-event hook (`sg-hook`).
-- Ships four entry points (`sg`, `slop-guard`, `sg-fit`, `sg-hook`) with offline corpus fitting, strict CLI batch error reporting, and CI self-checking (`sg -t 60 README.md`).
+## Credits and upstream
 
-> [!NOTE]
-> This is the `mlgill/slop-guard` fork of [Eric Tramel's slop-guard](https://github.com/eric-tramel/slop-guard) (MIT). The `writing_quality`, `all`, and audience writing presets require this fork; an unqualified PyPI install or bare `uvx slop-guard` may select a different release. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for upstream attribution.
+This fork builds on [Eric W. Tramel’s slop-guard](https://github.com/eric-tramel/slop-guard) and its contributors. It retains the rule engine, command line, Python API, MCP server and [MIT license](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) trace the semantic review work to Sam Havens and the report-only hook to Eric Tramel. This fork adds audience profiles and a revision-aware annotation format.
+
+[Slop Sans by Context.dev](https://github.com/context-dot-dev/slopsans/blob/5773ac559bea48bc2d12abc88c2ef1474c092f9d/DESIGN.md) inspired the idea of keeping passage signals separate from underlined phrases. Its detector work draws on [DualDet-v3-9B](https://huggingface.co/ecogpt/dualdet-v3-9b) by [EcoGPT](https://ecogpt.com) ([attribution terms](https://github.com/context-dot-dev/slopsans/blob/main/dist/EcoGPT-LICENSE.txt)). Its [notices](https://github.com/context-dot-dev/slopsans/blob/main/dist/ThirdPartyNotices.txt) cover [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). The [font has its own OFL](https://github.com/context-dot-dev/slopsans/blob/main/dist/OFL.txt). Slop Sleuth ships none of that code, data, model or font material. No endorsement is implied.
 
 ## Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+. Install the fork once to expose `sg`, `slop-guard`, `sg-fit`, and `sg-hook`:
+Use Python 3.11+ and [uv](https://docs.astral.sh/uv/). Install from Git. This fork has no PyPI release.
 
 ```bash
-uv tool install --from git+https://github.com/mlgill/slop-guard@main slop-guard
-sg README.md
+uv tool install --from git+https://github.com/mlgill/slop-sleuth@main slop-sleuth
+slop-sleuth README.md
 sg --preset leadership-update -v status.md
 sg -t 60 docs/*.md
 ```
 
-For repeatable setups, replace `@main` with `@<full-commit-sha>` (add `--force` when replacing an existing install). You can also run a single command without installing persistently via `uvx --from git+https://github.com/mlgill/slop-guard@main sg README.md`.
+For repeatable setups, replace `@main` with `@<full-commit-sha>` (add `--force` when replacing an existing install). You can also run a single command without installing persistently via `uvx --from git+https://github.com/mlgill/slop-sleuth@main sg README.md`.
+
+## Local annotations and preview
+
+```sh
+slop-sleuth --annotations --preset professional-email draft.md
+```
+
+[Annotation JSON](docs/annotations.md) omits the draft, its path and excerpts. The revision hash covers the original bytes, including line endings. Keep reports private. Legacy `sg -j` output can include source text and paths. Existing `slop_guard` imports, `sg`, `sg-fit`, `sg-hook` and the `slop-guard` MCP command still work.
+
+The optional browser reader requires a separate **private** checkout. With both source trees side by side, use an isolated environment. This avoids overwriting older tool installations.
+
+```sh
+uv venv --python 3.13
+uv pip install ./slop-sleuth ./slop-sleuth-viz
+.venv/bin/slop-sleuth --viz draft.md
+.venv/bin/slop-sleuth --viz --watch draft.md
+```
+
+Watch mode follows changes made by another editor. Add `--edit` for explicit saves on supported systems. On macOS the companion also supplies a read-only `slop-sleuth-marked` processor. Lint and CI run without the reader or a model.
 
 ## Add to your agent
 
@@ -36,7 +56,7 @@ Register the local stdio MCP server with Claude Code or Codex. Append `--preset 
 Claude Code (CLI or `.mcp.json`):
 
 ```bash
-claude mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-guard@main slop-guard
+claude mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-sleuth@main slop-guard
 ```
 
 ```json
@@ -44,7 +64,7 @@ claude mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-guard
   "mcpServers": {
     "slop-guard": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+      "args": ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
     }
   }
 }
@@ -53,13 +73,13 @@ claude mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-guard
 Codex (CLI or `~/.codex/config.toml`):
 
 ```bash
-codex mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-guard@main slop-guard
+codex mcp add slop-guard -- uvx --from git+https://github.com/mlgill/slop-sleuth@main slop-guard
 ```
 
 ```toml
 [mcp_servers.slop-guard]
 command = "uvx"
-args = ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+args = ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
 ```
 
 To launch an installed binary directly without `uvx` on every startup, run `uv tool dir --bin` and point the client `command` at the absolute `slop-guard` path (avoid `~` in desktop client configs). For plugin launchers whose working directory differs from the caller workspace, pass `--require-absolute-paths`. See [docs/agents.md](./docs/agents.md) for dual-preset configurations.

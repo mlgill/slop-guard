@@ -2,5 +2,5 @@
 
 from importlib.metadata import version
 
-PACKAGE_NAME = "slop-guard"
+PACKAGE_NAME = "slop-sleuth"
 PACKAGE_VERSION: str = version(PACKAGE_NAME)

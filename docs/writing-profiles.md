@@ -64,5 +64,5 @@ The package does not install hooks or change client settings.
 
 These presets were checked against synthetic positive and negative examples
 based on stated writing preferences. No private writing corpus was used.
-See [upstream attribution](https://github.com/mlgill/slop-guard/blob/main/THIRD_PARTY_NOTICES.md)
+See [upstream attribution](https://github.com/mlgill/slop-sleuth/blob/main/THIRD_PARTY_NOTICES.md)
 for the source revisions adapted here.
