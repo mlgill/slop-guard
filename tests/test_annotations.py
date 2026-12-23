@@ -1,0 +1,38 @@
+"""Check what a reader can safely underline in a draft."""
+
+import hashlib
+import json
+
+from slop_guard.annotations import annotate
+from slop_guard.engine import analyze_text
+from slop_guard.rules.presets import load_preset
+
+
+def test_reader_targets_prose_after_code_without_disclosing_the_draft() -> None:
+    """Keep distinct overlapping hits and never turn uncertain spans into marks."""
+    text = (
+        "👩🏽‍💻 Cafe\u0301 says\r\nwe have useful notes from the meeting.\r\n\r\n"
+        "```\r\nIn order to\r\n```\r\n\r\n"
+        "In order to adapt to different needs, the team ran five more tests — good. "
+        "This is not about privateCanary. It is about the result."
+    )
+    report = annotate(text, preset="all")
+    assert report["text_sha256"] == hashlib.sha256(text.encode()).hexdigest()
+    assert "privateCanary" not in json.dumps(report)
+    assert report["score"] == analyze_text(text, pipeline=load_preset("all"))["score"]
+
+    marks = []
+    for finding in report["findings"]:
+        start, end = finding["start"], finding["end"]
+        if finding["span_source"] == "unlocated":
+            assert start is None and end is None
+            continue
+        assert start >= text.rindex("In order to")
+        marks.append(text[start:end])
+    assert {"In order to", "to adapt to different", "adapt to different"} <= set(marks)
+    first, last = report["paragraphs"]
+    assert first["density"] is None
+    assert last["density"] > 0
+    assert last["penalty"] == sum(
+        abs(item["penalty"]) for item in report["findings"] if item["start"] is not None
+    )

@@ -107,6 +107,9 @@ class Violation:
     start: int | None = None
     end: int | None = None
     category: str = "ai_slop"
+    # ProsePipeline resolves missing offsets for legacy clients. Those positions
+    # are never evidence of a rule-provided span.
+    inferred_span: bool = False
 
     def explicit_span(self) -> tuple[int, int] | None:
         """Return the exact rule-provided span when one exists."""
