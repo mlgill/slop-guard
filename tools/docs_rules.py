@@ -35,8 +35,8 @@ ConfigMap: TypeAlias = dict[str, Any]
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_OUTPUT_DIR = _REPO_ROOT / "docs" / "rules"
-_REPO_SOURCE_REPO = "mlgill/slop-sleuth"
-_REPO_SOURCE_URL = f"https://github.com/{_REPO_SOURCE_REPO}/blob/main"
+_REPO_SOURCE_REPO = "eric-tramel/slop-guard"
+_REPO_SOURCE_URL = "https://github.com/mlgill/slop-sleuth/blob/main"
 _KNOWN_SECTIONS: frozenset[str] = frozenset(
     {
         "_summary",

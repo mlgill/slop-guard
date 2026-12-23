@@ -28,7 +28,7 @@ sg --preset leadership-update -v status.md
 sg -t 60 docs/*.md
 ```
 
-For repeatable setups, replace `@main` with `@<full-commit-sha>` (add `--force` when replacing an existing install). You can also run a single command without installing persistently via `uvx --from git+https://github.com/mlgill/slop-sleuth@main sg README.md`.
+For repeatable setups, replace `@main` with `@<full-commit-sha>`. You can also run a single command without installing persistently via `uvx --from git+https://github.com/mlgill/slop-sleuth@main sg README.md`.
 
 ## Local annotations and preview
 
