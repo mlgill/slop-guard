@@ -36,7 +36,7 @@ ConfigMap: TypeAlias = dict[str, Any]
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_OUTPUT_DIR = _REPO_ROOT / "docs" / "rules"
 _REPO_SOURCE_REPO = "eric-tramel/slop-guard"
-_REPO_SOURCE_URL = f"https://github.com/{_REPO_SOURCE_REPO}/blob/main"
+_REPO_SOURCE_URL = "https://github.com/mlgill/slop-sleuth/blob/main"
 _KNOWN_SECTIONS: frozenset[str] = frozenset(
     {
         "_summary",
@@ -564,12 +564,12 @@ def render_index_page(docs: list[RuleDoc]) -> str:
         "---",
         "icon: lucide/list-checks",
         "title: Rule library",
-        "description: Catalog of the rules that slop-guard runs on every check.",
+        "description: Catalog of the rules that Slop Sleuth runs on every check.",
         "---",
         "",
         "# Rule library",
         "",
-        "`slop-guard` ships a pipeline of small, independently scored rules. "
+        "Slop Sleuth ships a pipeline of small, independently scored rules. "
         "Each rule targets one formulaic pattern, flags the exact matching "
         "spans, and contributes a penalty toward the final score.",
         "",

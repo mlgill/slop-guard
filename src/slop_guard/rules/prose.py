@@ -6,6 +6,7 @@ from pathlib import Path
 
 from slop_guard.config import DEFAULT_HYPERPARAMETERS
 from slop_guard.document import AnalysisDocument
+from slop_guard.markdown import Span
 from slop_guard.models import AnalysisState
 from slop_guard.scoring import serialize_violations
 
@@ -13,6 +14,22 @@ from .base import Label
 from .pipeline import Pipeline
 
 _HTML_CODE_RE = re.compile(r"<(code|pre)\b[^>]*>.*?</\1>", re.I | re.S)
+
+
+def code_spans(document: AnalysisDocument) -> list[Span]:
+    """Return the union of Markdown and HTML regions masked by prose_text."""
+    spans = list(document.markdown_code_view.all_spans)
+    spans.extend(
+        m.span()
+        for m in _HTML_CODE_RE.finditer(document.text_with_markdown_code_masked)
+    )
+    result: list[Span] = []
+    for start, end in sorted(spans):
+        if result and start <= result[-1][1]:
+            result[-1] = (result[-1][0], max(result[-1][1], end))
+        else:
+            result.append((start, end))
+    return result
 
 
 def prose_text(document: AnalysisDocument) -> str:
@@ -47,7 +64,12 @@ class ProsePipeline(Pipeline):
         return replace(
             state,
             violations=tuple(
-                replace(violation, start=row["start"], end=row["end"])
+                replace(
+                    violation,
+                    start=row["start"],
+                    end=row["end"],
+                    inferred_span=violation.explicit_span() is None,
+                )
                 for violation, row in zip(state.violations, resolved, strict=True)
             ),
         )

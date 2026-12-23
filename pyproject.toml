@@ -3,7 +3,7 @@ requires = ["hatch-vcs==0.4.0", "hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "slop-guard"
+name = "slop-sleuth"
 dynamic = ["version"]
 description = "Rule-based prose linter for formulaic AI writing patterns."
 readme = "README.md"
@@ -30,11 +30,12 @@ classifiers = [
 keywords = ["lint", "style", "mcp", "prose", "writing"]
 
 [project.urls]
-Homepage = "https://github.com/eric-tramel/slop-guard"
-Repository = "https://github.com/eric-tramel/slop-guard"
-Issues = "https://github.com/eric-tramel/slop-guard/issues"
+Homepage = "https://github.com/mlgill/slop-sleuth"
+Repository = "https://github.com/mlgill/slop-sleuth"
+Issues = "https://github.com/mlgill/slop-sleuth/issues"
 
 [project.scripts]
+slop-sleuth = "slop_guard.apps.cli:main"
 slop-guard = "slop_guard.apps.mcp:main"
 sg = "slop_guard.apps.cli:main"
 sg-fit = "slop_guard.apps.fit:main"

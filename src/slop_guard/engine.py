@@ -2,7 +2,7 @@
 
 from .config import DEFAULT_HYPERPARAMETERS, Hyperparameters
 from .document import AnalysisDocument
-from .models import AnalysisPayload
+from .models import AnalysisPayload, Violation
 from .rules.pipeline import Pipeline
 from .scoring import (
     band_for_score,
@@ -32,6 +32,16 @@ def analyze_document(
     pipeline: Pipeline | None = None,
 ) -> AnalysisPayload:
     """Run all configured rules and return score, diagnostics, and advice."""
+    payload, _ = _analyze(document, hyperparameters, pipeline)
+    return payload
+
+
+def _analyze(
+    document: AnalysisDocument,
+    hyperparameters: Hyperparameters,
+    pipeline: Pipeline | None,
+) -> tuple[AnalysisPayload, tuple[Violation, ...]]:
+    """Keep rule evidence alongside legacy JSON for source-bound annotations."""
     active_pipeline = _packaged_default_pipeline() if pipeline is None else pipeline
     source_text = document.text
     document = active_pipeline.prepare_document(document)
@@ -46,7 +56,7 @@ def analyze_document(
         )
         if emits_categories:
             payload["category_counts"] = {}
-        return payload
+        return payload, ()
 
     state = active_pipeline.forward(document)
     total_penalty = sum(violation.penalty for violation in state.violations)
@@ -89,7 +99,7 @@ def analyze_document(
                 category_counts.get(violation.category, 0) + 1
             )
         payload["category_counts"] = category_counts
-    return payload
+    return payload, state.violations
 
 
 def analyze_text(

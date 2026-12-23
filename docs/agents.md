@@ -4,10 +4,10 @@ icon: lucide/bot
 
 # Agents
 
-Both supported clients can select the `mlgill/slop-guard` fork explicitly:
+Both supported clients can select the `mlgill/slop-sleuth` fork explicitly:
 
 ```bash
-uvx --from git+https://github.com/mlgill/slop-guard@main slop-guard
+uvx --from git+https://github.com/mlgill/slop-sleuth@main slop-guard
 ```
 
 That starts the local MCP server without any API calls or model-side judging. The tools return structured diagnostics that agents can use while they draft docs, release notes, or status updates.
@@ -21,7 +21,7 @@ Add this source-qualified command to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.slop-guard]
 command = "uvx"
-args = ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+args = ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
 ```
 
 ## Claude Code
@@ -33,7 +33,7 @@ Add this source-qualified command to `.mcp.json`:
   "mcpServers": {
     "slop-guard": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+      "args": ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
     }
   }
 }
@@ -50,11 +50,11 @@ Codex `~/.codex/config.toml`:
 ```toml
 [mcp_servers.slop-guard]
 command = "uvx"
-args = ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+args = ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
 
 [mcp_servers.slop-guard-writing-quality]
 command = "uvx"
-args = ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard", "--preset", "writing_quality"]
+args = ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard", "--preset", "writing_quality"]
 ```
 
 Claude Code `.mcp.json`:
@@ -64,11 +64,11 @@ Claude Code `.mcp.json`:
   "mcpServers": {
     "slop-guard": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard"]
+      "args": ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard"]
     },
     "slop-guard-writing-quality": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/mlgill/slop-guard@main", "slop-guard", "--preset", "writing_quality"]
+      "args": ["--from", "git+https://github.com/mlgill/slop-sleuth@main", "slop-guard", "--preset", "writing_quality"]
     }
   }
 }
@@ -81,7 +81,7 @@ When the active pipeline includes any non-default preset, each violation the MCP
 If an automation or team workflow needs a fixed revision, replace `@main` with a full commit SHA from this fork:
 
 ```bash
-uvx --from 'git+https://github.com/mlgill/slop-guard@<full-commit-sha>' slop-guard
+uvx --from 'git+https://github.com/mlgill/slop-sleuth@<full-commit-sha>' slop-guard
 ```
 
 An upstream PyPI release does not select this fork. A bare `uvx slop-guard` may reuse a previously installed tool, so checking it on one machine does not establish what a fresh setup will run.

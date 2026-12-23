@@ -1,10 +1,10 @@
 [project]
-site_name = "slop-guard Docs"
-site_description = "Versioned documentation for slop-guard, a rule-based prose linter for formulaic AI writing."
+site_name = "Slop Sleuth Docs"
+site_description = "Versioned documentation for Slop Sleuth, a rule-based prose linter for formulaic AI writing."
 site_author = "Eric Tramel"
-site_url = "https://eric-tramel.github.io/slop-guard/docs/"
-repo_url = "https://github.com/eric-tramel/slop-guard"
-repo_name = "eric-tramel/slop-guard"
+site_url = "https://mlgill.github.io/slop-sleuth/docs/"
+repo_url = "https://github.com/mlgill/slop-sleuth"
+repo_name = "mlgill/slop-sleuth"
 edit_uri = "edit/main/docs/"
 copyright = """
 Copyright &copy; 2026 Eric Tramel
@@ -14,6 +14,7 @@ nav = [
   { "Get Started" = "get-started.md" },
   { "Agents" = "agents.md" },
   { "Writing profiles" = "writing-profiles.md" },
+  { "Annotations" = "annotations.md" },
   { "Rules" = [
     { "Overview" = "rules/index.md" },
     { "Word rules" = [

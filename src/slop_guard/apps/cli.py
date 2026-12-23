@@ -34,6 +34,7 @@ import argparse
 import json
 import sys
 from dataclasses import dataclass
+from importlib import import_module
 from pathlib import Path
 from typing import Literal, TextIO, TypeAlias
 
@@ -172,7 +173,7 @@ def _analyze_file(
 def _build_parser() -> argparse.ArgumentParser:
     """Construct the CLI argument parser."""
     p = argparse.ArgumentParser(
-        prog="sg",
+        prog="slop-sleuth" if Path(sys.argv[0]).stem == "slop-sleuth" else "sg",
         description="Prose linter for AI slop patterns.",
         epilog="Pass file paths, '-' for stdin, or quoted inline text.",
     )
@@ -247,7 +248,88 @@ def _build_parser() -> argparse.ArgumentParser:
         default=False,
         help="Show per-rule hit counts in the summary line.",
     )
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--annotations",
+        action="store_true",
+        help="Print source-free annotation JSON for one UTF-8 file.",
+    )
+    mode.add_argument(
+        "--viz",
+        action="store_true",
+        help="Preview one file with the separately installed viewer.",
+    )
+    p.add_argument(
+        "--watch", action="store_true", help="Refresh the preview on external edits."
+    )
+    p.add_argument(
+        "--edit", action="store_true", help="Enable explicit saves in the preview."
+    )
+    p.add_argument(
+        "--model", type=Path, help="Use local passage weights in the preview only."
+    )
     return p
+
+
+def _preview(args: argparse.Namespace) -> int:
+    """Run the opt-in single-file modes without changing legacy input handling.
+
+    Args:
+        args: Parsed CLI options.
+
+    Returns:
+        Zero on success, or the normal threshold or input failure code.
+    """
+    if (
+        len(args.inputs) != 1
+        or args.inputs[0] == "-"
+        or args.config is not None
+        or args.json
+        or args.quiet
+        or args.verbose
+        or args.score_only
+        or args.counts
+        or (args.viz and args.threshold)
+    ):
+        print(
+            "Use one file and an optional --preset. Lint flags are separate (--annotations accepts -t).",
+            file=sys.stderr,
+        )
+        return EXIT_ERROR
+    path = Path(args.inputs[0])
+    preset = args.preset if args.preset is not None else "default"
+    try:
+        if args.viz:
+            try:
+                viewer = import_module("slop_sleuth_viz")
+            except ModuleNotFoundError as exc:
+                if exc.name != "slop_sleuth_viz":
+                    raise
+                print(
+                    "Install the private slop-sleuth-viz checkout alongside Slop Sleuth. See the README.",
+                    file=sys.stderr,
+                )
+                return EXIT_ERROR
+            viewer.serve(
+                path, watch=args.watch, edit=args.edit, preset=preset, model=args.model
+            )
+            return EXIT_OK
+
+        from slop_guard.annotations import annotate
+
+        if not path.is_file():
+            raise ValueError("Expected a regular file.")
+        report = annotate(path.read_bytes().decode("utf-8"), preset=preset)
+        print(json.dumps(report, allow_nan=False))
+        return EXIT_THRESHOLD_FAILURE if report["score"] < args.threshold else EXIT_OK
+    except (OSError, ValueError, ImportError) as exc:
+        print(
+            "Preview unavailable. Check the file, encoding and companion installation."
+            if args.viz
+            else f"Annotation error: {exc}",
+            file=sys.stderr,
+        )
+        return EXIT_ERROR
 
 
 # ---------------------------------------------------------------------------
@@ -408,6 +490,10 @@ def cli_main(argv: list[str] | None = None) -> int:
     """
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if not args.viz and (args.watch or args.edit or args.model is not None):
+        parser.error("--watch, --edit and --model require --viz")
+    if args.annotations or args.viz:
+        return _preview(args)
 
     try:
         inputs = _resolve_inputs(args)
