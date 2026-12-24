@@ -11,11 +11,7 @@
 
 Slop Sleuth checks English prose locally. It points to phrases worth a second look, explains the rule behind each finding and scores the whole document. A high score means the rules found fewer problems. It tells you nothing about who wrote the text.
 
-## Credits and upstream
-
-This fork builds on [Eric W. Tramel’s slop-guard](https://github.com/eric-tramel/slop-guard) and its contributors. It retains the rule engine, command line, Python API, MCP server and [MIT license](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) trace the semantic review work to Sam Havens and the report-only hook to Eric Tramel. This fork adds audience profiles and a revision-aware annotation format.
-
-[Slop Sans by Context.dev](https://github.com/context-dot-dev/slopsans/blob/5773ac559bea48bc2d12abc88c2ef1474c092f9d/DESIGN.md) inspired the idea of keeping passage signals separate from underlined phrases. Its detector work draws on [DualDet-v3-9B](https://huggingface.co/ecogpt/dualdet-v3-9b) by [EcoGPT](https://ecogpt.com) ([attribution terms](https://github.com/context-dot-dev/slopsans/blob/main/dist/EcoGPT-LICENSE.txt)). Its [notices](https://github.com/context-dot-dev/slopsans/blob/main/dist/ThirdPartyNotices.txt) cover [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). The [font has its own OFL](https://github.com/context-dot-dev/slopsans/blob/main/dist/OFL.txt). Slop Sleuth ships none of that code, data, model or font material. No endorsement is implied.
+Slop Sleuth builds on Eric W. Tramel’s slop-guard. See the [credits](#credits) for the project’s origins and contributors.
 
 ## Quick start
 
@@ -230,19 +226,25 @@ CI runs `make check` across Python 3.11, 3.12, and 3.13, `make docs-check`, and 
 
 ## Benchmark snapshot
 
-Score distribution from `benchmark/us_pd_newspapers_histogram.py` on `PleIAs/US-PD-Newspapers` (first 9,001 rows of one local shard):
+On December 24, 2026, we ran Slop Sleuth and Eric W. Tramel’s slop-guard on the same 9,001 public-domain newspaper pages. The default scores matched on every page, with a median of 90. Neither project showed a consistent speed advantage. The charts show Slop Sleuth’s results.
 
-![slop-guard score histogram](benchmark/output/score_histogram.white.png)
+![Distribution of Slop Sleuth default scores across 9,001 newspaper pages](benchmark/output/score_histogram.white.png)
 
-Score-vs-length scatter plot from `benchmark/us_pd_newspapers_scatter.py` on the same shard:
+![Default score against word count for each newspaper page](benchmark/output/score_vs_length_scatter.white.png)
 
-![slop-guard score vs length scatter](benchmark/output/score_vs_length_scatter.white.png)
+We also timed each default rule on 128 of those pages. The chart highlights the four slowest rules in the longest group of pages.
 
-Per-rule compute-time curves from `benchmark/compute-time.py` + `benchmark/chart.py` (annotated with the slowest rules at max length):
+![Median time per rule in milliseconds for eight groups of increasing page length](benchmark/output/rule_compute_time_curves.png)
 
-![slop-guard per-rule compute time](benchmark/output/rule_compute_time_curves.png)
+See the [results and reproduction steps](benchmark/README.md) for the comparison, all six presets, timing limits and [recorded data](benchmark/results).
 
-## License and acknowledgements
+## Credits
+
+This fork builds on [Eric W. Tramel’s slop-guard](https://github.com/eric-tramel/slop-guard) and its contributors. It retains the rule engine, command line, Python API, MCP server and [MIT license](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) trace the semantic review work to Sam Havens and the report-only hook to Eric Tramel. Tramel also designed the newspaper and per-rule benchmarks. This fork adds audience profiles and a revision-aware annotation format.
+
+[Slop Sans by Context.dev](https://github.com/context-dot-dev/slopsans/blob/5773ac559bea48bc2d12abc88c2ef1474c092f9d/DESIGN.md) inspired the idea of keeping passage signals separate from underlined phrases. Its detector work draws on [DualDet-v3-9B](https://huggingface.co/ecogpt/dualdet-v3-9b) by [EcoGPT](https://ecogpt.com) ([attribution terms](https://github.com/context-dot-dev/slopsans/blob/main/dist/EcoGPT-LICENSE.txt)). Its [notices](https://github.com/context-dot-dev/slopsans/blob/main/dist/ThirdPartyNotices.txt) cover [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). The [font has its own OFL](https://github.com/context-dot-dev/slopsans/blob/main/dist/OFL.txt). Slop Sleuth ships none of that code, data, model or font material. No endorsement is implied.
+
+### License and acknowledgements
 
 Distributed under the [MIT License](./LICENSE). See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for upstream PR attributions.
 

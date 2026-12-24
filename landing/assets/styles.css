@@ -1149,3 +1149,17 @@ p {
     font-size: 1.04rem;
   }
 }
+
+.benchmark-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 1.5rem;
+}
+
+#benchmark {
+  scroll-margin-top: 6rem;
+}
+
+#benchmark h2 {
+  max-width: 18ch;
+}
