@@ -10,7 +10,7 @@
     />
     <link rel="preload" href="./assets/fonts/Literata-Variable.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="./assets/fonts/RubikWetPaint-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./assets/styles.css?v=20260306j" />
+    <link rel="stylesheet" href="./assets/styles.css?v=20261224" />
     <script defer src="./assets/app.js?v=20260306b"></script>
   </head>
   <body>
@@ -294,6 +294,31 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="section" id="benchmark">
+        <div class="section-head">
+          <p class="eyebrow">Benchmark · December 24, 2026</p>
+          <h2>9,001 newspaper pages</h2>
+          <p class="lede">
+            We ran Slop Sleuth’s default rules on public-domain newspaper
+            pages from 1898 to 1918. The median score was 90. Each dot represents one page.
+            Scanning errors and page layout can affect the scores.
+          </p>
+          <p>
+            Eric W. Tramel designed the original benchmark.
+            <a href="https://github.com/mlgill/slop-sleuth/tree/main/benchmark"><u>Compare both runs and see the method</u></a>
+            or read the <a href="https://github.com/mlgill/slop-sleuth#credits"><u>credits</u></a>.
+          </p>
+        </div>
+        <div class="benchmark-plots">
+          <a href="./assets/images/score_histogram.white.png">
+            <img src="./assets/images/score_histogram.white.png" loading="lazy" alt="Number of pages at each default score" />
+          </a>
+          <a href="./assets/images/score_vs_length_scatter.white.png">
+            <img src="./assets/images/score_vs_length_scatter.white.png" loading="lazy" alt="Default score by page length in words" />
+          </a>
         </div>
       </section>
 
